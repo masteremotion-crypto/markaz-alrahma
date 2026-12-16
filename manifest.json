@@ -4,7 +4,7 @@
   "description": "إدارة طلاب ومصروفات سنتر الرحمة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f5f7f6",
   "theme_color": "#126b55",

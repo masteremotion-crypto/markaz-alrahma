@@ -361,5 +361,5 @@ document.querySelector("#sign-out").addEventListener("click", async () => {
 initializeCloud().catch(showCloudError);
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch((error) => console.error("Service worker registration failed", error));
+  navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Service worker registration failed", error));
 }
