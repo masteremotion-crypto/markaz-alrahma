@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#126b55">
+    <meta name="description" content="إدارة طلاب ومصروفات سنتر الرحمة">
+    <title>سنتر الرحمة | إدارة الطلاب</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="سنتر الرحمة">
+        <span class="brand-mark">ر</span>
+        <span><strong>سنتر الرحمة</strong><small>إدارة السنتر</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="cloud-status" class="cloud-status">حفظ محلي</span>
+        <span id="account-email" class="account-email" hidden></span>
+        <button id="sign-out" class="sign-out-button" type="button" hidden>تسجيل الخروج</button>
+        <span class="topbar-date" id="today-label"></span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="nav-caption">القائمة الرئيسية</p>
+        <nav id="navigation" aria-label="القائمة الرئيسية">
+          <button class="nav-item active" data-view="dashboard"><span>◫</span>الرئيسية</button>
+          <button class="nav-item" data-view="students"><span>♙</span>الطلاب</button>
+          <button class="nav-item" data-view="groups"><span>▦</span>المجموعات</button>
+          <button class="nav-item" data-view="attendance"><span>✓</span>الحضور</button>
+          <button class="nav-item" data-view="payments"><span>ج</span>المدفوعات</button>
+        </nav>
+        <div class="sidebar-note">بياناتك محفوظة على هذا الجهاز.</div>
+      </aside>
+      <main id="view-root" class="main-content" tabindex="-1"></main>
+    </div>
+    <dialog id="modal" class="modal">
+      <form id="modal-form">
+        <div class="modal-heading">
+          <h2 id="modal-title"></h2>
+          <button class="icon-button" type="button" data-action="close-modal" aria-label="إغلاق">×</button>
+        </div>
+        <div id="modal-fields" class="form-fields"></div>
+        <div class="modal-actions">
+          <button class="button button-muted" type="button" data-action="close-modal">إلغاء</button>
+          <button class="button button-primary" type="submit">حفظ</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="auth-layer" class="auth-layer" hidden>
+      <form id="login-form" class="auth-card">
+        <span class="brand-mark">ر</span>
+        <h1>تسجيل الدخول</h1>
+        <p>استخدم حسابًا أضافه مدير السنتر للوصول إلى البيانات المشتركة.</p>
+        <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required></label>
+        <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button class="button button-primary" type="submit">دخول إلى السنتر</button>
+      </form>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
